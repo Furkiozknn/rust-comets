@@ -48,7 +48,7 @@ export function texts() {
   for (const k of ['', '2']) { set('#lang' + k, tr() ? 'EN' : 'TR'); $('#snd' + k).innerHTML = save.mute ? IC.mute : IC.snd; $('#snd' + k).setAttribute('aria-label', t('sound')); $('#full' + k).setAttribute('aria-label', t('full')); } fsIcon(); letters(); for (const k in last) delete last[k]; card();
 }
 export function card() { const d = CRAFT[save.bike], b = save.best[bkey(save.bike, save.diff)]; $('#card h2').textContent = t(d.id); $('#test em').textContent = t(d.gun); $$('#bars u').forEach((e, i) => { e.style.width = d.bars[i] * 100 + '%'; }); $$('#diff button').forEach((e, i) => e.classList.toggle('on', i === save.diff)); $$('#pick button').forEach((e, i) => e.classList.toggle('on', i === save.bike)); $('#rec').textContent = b ? `${ord(b.r)}   ${clock(b.t)}` : t('no'); document.documentElement.style.setProperty('--craft', css(d.col)); }
-export function show(n) { UI.screen = n; document.body.dataset.scr = n; }
+export function show(n) { for (const e of $$('.sel')) e.classList.remove('sel'); UI.screen = n; document.body.dataset.scr = n; }
 
 // ---------- during the race ----------
 let msgT = 0, hudT = 0, spdT = 0, edge = 0, hintN = 0, hintT = 0; const re = (e, c) => { e.className = ''; void e.offsetWidth; e.className = c; };
